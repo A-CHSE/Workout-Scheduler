@@ -1,0 +1,242 @@
+/* =========================================================================
+   Exercise animations
+
+   Each movement pattern has its own keyframe. All animations are 2–3s loops,
+   infinite, ease-in-out for a natural rep tempo.
+
+   The stick figures use three "active" elements that share class names:
+     .limb-primary   — the body part that performs the biggest motion
+     .limb-secondary — the supporting limb (if any)
+     .weight         — the bar / dumbbell / cable attachment point
+
+   Each pattern CSS targets these classes inside its own scope to keep
+   the animations isolated. Scoping is done via an id on the outer <svg>.
+   ========================================================================= */
+
+/* ---------- PRESS HORIZONTAL (bench press / pushup) ---------- */
+#anim-press-horizontal .limb-primary {
+  transform-origin: 95px 60px;
+  animation: ph-arm 2.2s var(--ease-in-out, ease-in-out) infinite;
+}
+#anim-press-horizontal .weight {
+  animation: ph-bar 2.2s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes ph-arm {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(30px); }
+}
+@keyframes ph-bar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(30px); }
+}
+
+/* ---------- PRESS VERTICAL (OHP / dips) ---------- */
+#anim-press-vertical .limb-primary {
+  animation: pv-arm 2.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 55px;
+}
+#anim-press-vertical .weight {
+  animation: pv-bar 2.2s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes pv-arm {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(-14px) scaleY(1.1); }
+}
+@keyframes pv-bar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-28px); }
+}
+
+/* ---------- PULL VERTICAL (pull-up / lat pulldown) ---------- */
+#anim-pull-vertical .limb-primary {
+  animation: plv-arm 2.4s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 55px;
+}
+#anim-pull-vertical .weight {
+  animation: plv-bar 2.4s var(--ease-in-out, ease-in-out) infinite;
+}
+#anim-pull-vertical .torso {
+  animation: plv-torso 2.4s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 110px;
+}
+@keyframes plv-arm {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(18px); }
+}
+@keyframes plv-bar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(16px); }
+}
+@keyframes plv-torso {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* ---------- PULL HORIZONTAL (barbell row / face pull) ---------- */
+#anim-pull-horizontal .limb-primary {
+  animation: plh-arm 2.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 85px;
+}
+#anim-pull-horizontal .weight {
+  animation: plh-bar 2.2s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes plh-arm {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-22px); }
+}
+@keyframes plh-bar {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-22px); }
+}
+
+/* ---------- HINGE (deadlift / RDL / hip thrust) ---------- */
+#anim-hinge .torso {
+  animation: h-torso 2.6s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 130px;
+}
+#anim-hinge .limb-primary {
+  animation: h-arm 2.6s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 85px;
+}
+#anim-hinge .weight {
+  animation: h-bar 2.6s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes h-torso {
+  0%, 100% { transform: rotate(-35deg) translate(8px, -6px); }
+  50%      { transform: rotate(0deg); }
+}
+@keyframes h-arm {
+  0%, 100% { transform: translate(10px, 24px); }
+  50%      { transform: translate(0, 0); }
+}
+@keyframes h-bar {
+  0%, 100% { transform: translateY(30px); }
+  50%      { transform: translateY(0); }
+}
+
+/* ---------- SQUAT (squat / leg press / lunges) ---------- */
+#anim-squat .squat-group {
+  animation: sq-body 2.4s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 180px;
+}
+@keyframes sq-body {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(22px) scaleY(0.85); }
+}
+
+/* ---------- CURL (biceps curl) ---------- */
+#anim-curl .forearm {
+  animation: cu-forearm 1.8s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 110px;
+}
+#anim-curl .weight {
+  animation: cu-bar 1.8s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 110px;
+}
+@keyframes cu-forearm {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-110deg); }
+}
+@keyframes cu-bar {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(-110deg) translateY(0); }
+}
+
+/* ---------- EXTENSION (tricep extension / pushdown) ---------- */
+#anim-extension .forearm {
+  animation: ex-forearm 1.8s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 80px;
+}
+#anim-extension .weight {
+  animation: ex-weight 1.8s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes ex-forearm {
+  0%, 100% { transform: rotate(-60deg); }
+  50%      { transform: rotate(0deg); }
+}
+@keyframes ex-weight {
+  0%, 100% { transform: translate(-18px, 22px); }
+  50%      { transform: translate(0, 40px); }
+}
+
+/* ---------- FLY (cable fly / pec deck) ---------- */
+#anim-fly .arm-left {
+  animation: fl-left 2.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 85px;
+}
+#anim-fly .arm-right {
+  animation: fl-right 2.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 85px;
+}
+@keyframes fl-left  { 0%, 100% { transform: rotate(-50deg); } 50% { transform: rotate(0deg); } }
+@keyframes fl-right { 0%, 100% { transform: rotate(50deg); }  50% { transform: rotate(0deg); } }
+
+/* ---------- LATERAL RAISE ---------- */
+#anim-raise-lateral .arm-left {
+  animation: rl-left 2.0s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 80px;
+}
+#anim-raise-lateral .arm-right {
+  animation: rl-right 2.0s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 80px;
+}
+@keyframes rl-left  { 0%, 100% { transform: rotate(0deg); }  50% { transform: rotate(-80deg); } }
+@keyframes rl-right { 0%, 100% { transform: rotate(0deg); }  50% { transform: rotate(80deg); } }
+
+/* ---------- CALF RAISE ---------- */
+#anim-raise-calf .body {
+  animation: rc-body 1.6s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 220px;
+}
+@keyframes rc-body {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---------- LEG CURL ---------- */
+#anim-curl-leg .lower-leg {
+  animation: lc-leg 2.0s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 155px;
+}
+@keyframes lc-leg {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-80deg); }
+}
+
+/* ---------- PLANK (static breath cycle) ---------- */
+#anim-plank .body {
+  animation: pl-breathe 3.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 120px;
+}
+@keyframes pl-breathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* ---------- CRUNCH ---------- */
+#anim-crunch .torso {
+  animation: cr-torso 2.0s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 160px;
+}
+@keyframes cr-torso {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-35deg) translateY(-5px); }
+}
+
+/* ---------- LEG RAISE (hanging) ---------- */
+#anim-leg-raise .legs {
+  animation: lr-legs 2.2s var(--ease-in-out, ease-in-out) infinite;
+  transform-origin: 95px 130px;
+}
+@keyframes lr-legs {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-75deg); }
+}
+
+/* ---------- Shared: respect reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [id^='anim-'] * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

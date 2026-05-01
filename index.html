@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0e0e0c" />
+    <meta
+      name="description"
+      content="FitScheduler — programme de musculation adaptatif : entre ton temps dispo, on construit la séance optimale."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Inline favicon (data URI so opening file:// works without extra hits) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='7' fill='%230e0e0c'/&gt;&lt;path d='M7 8h18v4h-14v4h12v4h-12v8h-4z' fill='%23ccff00'/&gt;&lt;/svg&gt;" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/animations.css" />
+
+    <title>FitScheduler — séance optimale</title>
+  </head>
+  <body>
+    <!-- Main render target. The app re-renders the active step inside this. -->
+    <div id="root"></div>
+
+    <!-- Modal mount point for the rest timer (rendered on top, not inline). -->
+    <div id="overlay"></div>
+
+    <!--
+      Plain <script> tags (no type="module") so the app works opening
+      index.html directly via file:// on mobile, not just over HTTP.
+      Order matters: data → utils → animations → app.
+    -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
